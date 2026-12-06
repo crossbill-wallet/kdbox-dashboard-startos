@@ -1,6 +1,7 @@
 import { i18n } from './i18n'
 import { sdk } from './sdk'
 import { appCommand, dataDir, dataMounts, uiPort } from './utils'
+import { uiHostId, uiInterfaceId } from './interfaces'
 
 // What the dashboard's /api/summary answers this container (no session needed
 // from 127.0.0.1): totals across the miners it watches.
@@ -32,8 +33,21 @@ const hashrate = (ghs: number) =>
 // The conversion script stops a box at 84 C; this warns a little before.
 const hotChip = 78
 
-export const main = sdk.setupMain(async ({ effects }) =>
-  sdk.Daemons.of(effects)
+export const main = sdk.setupMain(async ({ effects }) => {
+  // The Web UI's onion addresses, for the codes that pair Crossbill: an iPhone
+  // reaches the dashboard through Tor. The .const() restarts the dashboard when
+  // they change.
+  const onions = await sdk.host
+    .getOwn(effects, uiHostId, (host) =>
+      (
+        host?.bindings[uiPort]?.interfaces[uiInterfaceId]?.addressInfo
+          .filter({ predicate: (h) => h.hostname.endsWith('.onion') })
+          .format('urlstring') ?? []
+      ).sort(),
+    )
+    .const()
+
+  return sdk.Daemons.of(effects)
     .addDaemon('primary', {
       subcontainer: sdk.SubContainer.of(
         effects,
@@ -49,6 +63,7 @@ export const main = sdk.setupMain(async ({ effects }) =>
           KDBOX_HOST: '0.0.0.0',
           KDBOX_PORT: String(uiPort),
           KDBOX_DATA_DIR: dataDir,
+          KDBOX_ADDRESSES: onions.join(','),
         },
       },
       ready: {
@@ -142,5 +157,5 @@ export const main = sdk.setupMain(async ({ effects }) =>
         },
       },
       requires: ['primary'],
-    }),
-)
+    })
+})
