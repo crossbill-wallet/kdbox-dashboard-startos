@@ -71,14 +71,19 @@ export const main = sdk.setupMain(async ({ effects }) =>
         fn: async () => {
           const s = await readSummary()
           if (!s)
-            return { result: 'failure', message: i18n('The dashboard did not answer') }
+            return {
+              result: 'failure',
+              message: i18n('The dashboard did not answer'),
+            }
           if (s.miners === 0)
             return { result: 'disabled', message: i18n('No miners added yet') }
           const trouble = [...s.fault, ...s.offline, ...s.idle]
           if (s.pending > 0 && s.mining === 0 && trouble.length === 0)
             return { result: 'starting', message: i18n('Checking the miners') }
           const count = `${s.mining} of ${s.miners} mining`
-          const stopped = s.stopped.length ? `, ${s.stopped.length} stopped` : ''
+          const stopped = s.stopped.length
+            ? `, ${s.stopped.length} stopped`
+            : ''
           if (trouble.length)
             return {
               result: 'failure',
@@ -95,7 +100,10 @@ export const main = sdk.setupMain(async ({ effects }) =>
         fn: async () => {
           const s = await readSummary()
           if (!s)
-            return { result: 'failure', message: i18n('The dashboard did not answer') }
+            return {
+              result: 'failure',
+              message: i18n('The dashboard did not answer'),
+            }
           if (s.miners === 0)
             return { result: 'disabled', message: i18n('No miners added yet') }
           if (s.mining === 0)
@@ -113,11 +121,17 @@ export const main = sdk.setupMain(async ({ effects }) =>
         fn: async () => {
           const s = await readSummary()
           if (!s)
-            return { result: 'failure', message: i18n('The dashboard did not answer') }
+            return {
+              result: 'failure',
+              message: i18n('The dashboard did not answer'),
+            }
           if (s.miners === 0)
             return { result: 'disabled', message: i18n('No miners added yet') }
           if (s.hottest_c === null)
-            return { result: 'starting', message: i18n('No temperature read yet') }
+            return {
+              result: 'starting',
+              message: i18n('No temperature read yet'),
+            }
           const message = `${Math.round(s.hottest_c)} C on ${s.hottest_miner}`
           return s.hottest_c >= hotChip
             ? {
