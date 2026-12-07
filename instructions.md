@@ -10,6 +10,7 @@
 - **Web UI:** one page for every converted KD Box on your network, on a computer or a phone, on your network or wherever else you've made this interface reachable, Tor included. One password signs you in.
 - **Totals and per-miner detail:** total hashrate, miners mining, accepted shares and the hottest chip at the top; each miner's hashrate, shares, temperatures, fans, uptime, pool and worker below.
 - **Stop, Resume, and Clear fault and restart,** through the conversion script's own commands.
+- **Crossbill Wallet's Mining tab:** pair Crossbill once and it shows the same miners, and can stop and resume them, on your iPhone through Tor or in Crossbill on StartOS.
 - **Health checks** on this page: miners mining, total hashrate, and the hottest chip.
 
 ## Before you start
@@ -27,6 +28,13 @@ Each miner must be an **original Goldshell KD Box (1.6 TH/s)** already converted
 ### Away from home
 
 Open the Web UI's onion address in Tor Browser, or in a Tor-enabled browser on your phone, and sign in with the same password.
+
+### In Crossbill Wallet
+
+1. In the Web UI, choose **Pair Crossbill** at the top. It shows a QR code that works once, for 10 minutes.
+2. In Crossbill 0.6 or later, open the **Mining** tab and tap **Pair**, then scan the code (or paste its text).
+
+Crossbill on an iPhone reaches the dashboard through Tor at this service's onion address, which the code carries. Crossbill on StartOS, on the same server, reaches it inside the Start9. The **Crossbill Wallet** card in the Web UI lists each paired app, with **Remove** to cut it off at once.
 
 ### When a miner's IP address changes
 
