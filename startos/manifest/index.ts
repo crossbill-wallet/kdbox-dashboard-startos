@@ -3,7 +3,7 @@ import { long, short } from './i18n'
 
 export const manifest = setupManifest({
   id: 'kdbox-dashboard',
-  title: 'KD Box Dashboard',
+  title: 'Crossbill Mining Dashboard',
   license: 'Apache-2.0',
   packageRepo: 'https://github.com/crossbill-wallet/kdbox-dashboard-startos',
   upstreamRepo: 'https://github.com/crossbill-wallet/kdbox-dashboard',

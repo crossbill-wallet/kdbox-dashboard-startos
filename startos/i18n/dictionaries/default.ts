@@ -3,17 +3,17 @@ export const DEFAULT_LANG = 'en_US'
 const dict = {
   // interfaces.ts
   'Web UI': 0,
-  'The KD Box Dashboard in the browser, behind the password from the Set Password action.': 1,
+  'The Crossbill Mining Dashboard in the browser, behind the password from the Set Password action.': 1,
 
   // actions/setPassword.ts
   'Set Password': 2,
-  'Make a new random password for signing in to the KD Box Dashboard. Every open session is signed out.': 3,
+  'Make a new random password for signing in to the Crossbill Mining Dashboard. Every open session is signed out.': 3,
   'This replaces the current password, and every open session is signed out.': 4,
-  'KD Box Dashboard Password': 5,
-  'Sign in to the KD Box Dashboard with this password. It is shown only now: keep it in your password manager.': 6,
+  'Crossbill Mining Dashboard Password': 5,
+  'Sign in to the Crossbill Mining Dashboard with this password. It is shown only now: keep it in your password manager.': 6,
 
   // init/watchPassword.ts
-  'Set the password for signing in to the KD Box Dashboard': 7,
+  'Set the password for signing in to the Crossbill Mining Dashboard': 7,
 
   // main.ts
   'Web Interface': 8,

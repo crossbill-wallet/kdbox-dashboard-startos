@@ -15,7 +15,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     name: i18n('Web UI'),
     id: uiInterfaceId,
     description: i18n(
-      'The KD Box Dashboard in the browser, behind the password from the Set Password action.',
+      'The Crossbill Mining Dashboard in the browser, behind the password from the Set Password action.',
     ),
     type: 'ui',
     masked: false,
