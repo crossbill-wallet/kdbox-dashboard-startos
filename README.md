@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="icon.png" alt="KD Box Dashboard Logo" width="21%">
+  <img src="icon.png" alt="Crossbill Mining Dashboard Logo" width="21%">
 </p>
 
-# KD Box Dashboard on StartOS
+# Crossbill Mining Dashboard on StartOS
 
-> Everything not listed in this document should behave the same as upstream KD Box Dashboard
+> Everything not listed in this document should behave the same as upstream Crossbill Mining Dashboard
 > (`README.md` in the upstream repository). If a feature, setting, or behavior is not mentioned
 > here, the upstream documentation is accurate and fully applicable. See the Documentation section
 > of `instructions.md` for links.
@@ -89,7 +89,7 @@ One critical task must be done before the first start: Set Password. Then the us
 
 ## Tasks
 
-- **Set Password** on KD Box Dashboard: raised by init while `auth.json` has no `hash`. Critical. Cleared by running Set Password. Returns only if `auth.json` is deleted.
+- **Set Password** on Crossbill Mining Dashboard: raised by init while `auth.json` has no `hash`. Critical. Cleared by running Set Password. Returns only if `auth.json` is deleted.
 
 ## Health Checks
 
@@ -110,8 +110,8 @@ The `main` volume is copied whole. A restore brings back the password, every min
 
 ## Limitations and Differences
 
-1. Only original Goldshell KD Box miners converted with kd-video800.sh; others are read as "Not mining".
-2. The miners' SSH passwords are kept in clear in `miners.json` on the volume, readable by root, as `ssh` needs them to sign in.
+1. Two kinds of miner: original Goldshell KD Boxes converted with kd-video800.sh (over SSH), and Goldshell miners on stock firmware (over the miner's web API on port 80 and its miner API on 4028; tested with the HS Box on 2.2.6). Stop and Resume on stock firmware switch its idle power plan and need the miner's dashboard password.
+2. The miners' passwords (SSH, or the stock dashboard's) are kept in clear in `miners.json` on the volume, readable by root, as `ssh` needs them to sign in.
 3. No TLS of the dashboard's own: use the interface's `https://` address or its onion when away from home.
 4. The graph keeps the last hour in memory; it starts empty after a restart.
 5. Sign out in the page signs out that browser only; Set Password signs out every session.

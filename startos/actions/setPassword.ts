@@ -10,7 +10,7 @@ export const setPassword = sdk.Action.withoutInput(
   async ({ effects }) => ({
     name: i18n('Set Password'),
     description: i18n(
-      'Make a new random password for signing in to the KD Box Dashboard. Every open session is signed out.',
+      'Make a new random password for signing in to the Crossbill Mining Dashboard. Every open session is signed out.',
     ),
     warning: (await authJson.read((a) => a.hash).const(effects))
       ? i18n(
@@ -31,9 +31,9 @@ export const setPassword = sdk.Action.withoutInput(
 
     return {
       version: '1',
-      title: i18n('KD Box Dashboard Password'),
+      title: i18n('Crossbill Mining Dashboard Password'),
       message: i18n(
-        'Sign in to the KD Box Dashboard with this password. It is shown only now: keep it in your password manager.',
+        'Sign in to the Crossbill Mining Dashboard with this password. It is shown only now: keep it in your password manager.',
       ),
       result: {
         type: 'single',

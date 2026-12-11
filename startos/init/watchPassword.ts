@@ -8,7 +8,9 @@ export const watchPassword = sdk.setupOnInit(async (effects) => {
 
   if (!hash) {
     await sdk.action.createOwnTask(effects, setPassword, 'critical', {
-      reason: i18n('Set the password for signing in to the KD Box Dashboard'),
+      reason: i18n(
+        'Set the password for signing in to the Crossbill Mining Dashboard',
+      ),
     })
   }
 })
