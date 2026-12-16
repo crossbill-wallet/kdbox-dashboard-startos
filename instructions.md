@@ -17,7 +17,7 @@
 
 Two kinds of miner work:
 
-- **A converted KD Box:** an original Goldshell KD Box (1.6 TH/s) already converted with **kd-video800.sh**, with root SSH you can sign in to. The KD Box Pro and KD Box II are not supported.
+- **An original Goldshell KD Box (1.6 TH/s)** with root SSH you can sign in to, either already converted with **kd-video800.sh** or new: the **Convert a KD Box** action converts a new one for you (see below). The KD Box Pro and KD Box II are not supported.
 - **A Goldshell on stock firmware,** mining BLAKE2b in its **blake2b(SC)** mode. Tested with the HS Box on firmware 2.2.6. Nothing is installed on the miner and SSH is not used: the dashboard reads the miner's own web page.
 
 ## Getting set up
@@ -25,10 +25,33 @@ Two kinds of miner work:
 1. **Run Set Password.** Copy the password it shows into your password manager: it is shown only once.
 2. **Start Crossbill Mining Dashboard,** then open the **Web UI** and sign in.
 3. **Add each miner** under **Add a miner**. Choose its kind first.
-   - **KD Box:** a name, its IP address on your network, the SSH user (`root`) and its SSH password.
+   - **KD Box, already converted:** a name, its IP address on your network, the SSH user (`root`) and its SSH password. A KD Box that isn't converted yet is added by the **Convert a KD Box** action instead.
    - **Goldshell stock firmware:** a name and its IP address. Add the password of the miner's own dashboard page only if you want Stop and Resume here.
 
    It appears within ten seconds.
+
+## Setting up a new KD Box
+
+The **Convert a KD Box** action takes an original KD Box from the box to mining BLAKE2b, with nothing typed into a terminal.
+
+1. **Plug in** the KD Box's power and network cable and wait two minutes.
+2. **Find its IP address** in your router's list of devices, and reserve it there (a DHCP reservation) so it never changes.
+3. **Open that address in a browser** to check the miner answers. Its firmware must be old enough to have SSH open: the script was written for firmware around 2.0.5 to 2.2.0, and newer firmware locks SSH.
+4. **Run Convert a KD Box** on this page and fill in:
+   - **Miner IP Address:** the address from step 2.
+   - **Name:** what to call it on the dashboard.
+   - **Root SSH Password:** leave it empty to try the two factory passwords reported for this firmware, `192837465` and then `!@#$%123`. Enter it if the box has its own.
+   - **Pool Address** and **Pool Port:** your BLAKE2b pool. For the Datum Gateway (BLAKE2b) Companion on a Start9, that is the server's LAN IP address and port `23336`.
+   - **Worker:** what the pool credits. For most pools and a Datum gateway, your payout address, a dot, and a label for this box, with no spaces: `bc1q...xyz.KDbox1`. A worker with no payout address in it may not be credited.
+   - **Pool Password:** leave it empty unless your pool asks for one.
+5. **Wait up to a minute.** The action lists what it did. The miner is on the dashboard at once, and its hashrate shows after about two minutes, settling near 760 GH/s.
+6. **Watch its temperature** on the dashboard for the first hour.
+
+What the action does on the miner: it signs in over SSH, checks that the box is an original KD Box with the stock miner tools, copies **kd-video800.sh** to `/mnt/config`, and runs its installer with your pool settings. The script pauses the stock Goldshell controller, starts BLAKE2b mining, and sets itself to start again after a reboot. A box that is already converted is only added to the dashboard: its script and pool settings are left alone.
+
+The script is Mining Degen's, and this package does not contain it. The action downloads it from his gist, at the one revision this version was tested with, and checks it before it goes to a miner, so the server needs internet access the first time.
+
+If the action says SSH didn't answer, but the miner's own page opens in a browser, that box's firmware has SSH locked and it can't be converted this way.
 
 ## Using it
 
@@ -56,6 +79,7 @@ The conversion script on each miner stops it at 84 C, on slow fans above 60 C, o
 ### Actions
 
 - **Set Password:** makes a new random password and signs out every open session. Run it if you lose the password, or want to sign everyone out.
+- **Convert a KD Box:** converts a new original KD Box to BLAKE2b over SSH and adds it to the dashboard. See **Setting up a new KD Box** above.
 
 ## Limitations
 

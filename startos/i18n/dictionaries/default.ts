@@ -27,6 +27,31 @@ const dict = {
   'The dashboard did not answer': 16,
   'No miner is mining': 17,
   'No temperature read yet': 18,
+
+  // actions/convertKdBox.ts
+  'Convert a KD Box': 19,
+  'Set up a new original Goldshell KD Box to mine BLAKE2b, and add it to the dashboard. This signs in to the miner over SSH, copies the kd-video800.sh script by Mining Degen to it, runs its installer with your pool settings, and starts mining. A box that is already converted is only added to the dashboard.': 20,
+  'For the original KD Box only, on old firmware with SSH open: not the KD Box Pro or KD Box II. The script replaces the miner’s stock fan and heat control with its own safety stop at 84 C, and is not supported by Goldshell. Give the box clear airflow and a fixed IP address first, and watch its temperature for the first hour. It downloads the script from Mining Degen’s gist, so it needs internet access the first time.': 21,
+  'Miner IP Address': 22,
+  'The KD Box’s address on your network, from your router’s list of devices. Reserve it there so it does not change.': 23,
+  'An IP address, such as 192.168.1.87': 24,
+  Name: 25,
+  'What to call this miner on the dashboard.': 26,
+  'Root SSH Password': 27,
+  'Leave empty to try the two factory passwords reported for this firmware: 192837465, then !@#$%123. Enter it if the box has its own.': 28,
+  'Pool Address': 29,
+  'Where the miner sends its work: your BLAKE2b pool’s host name, or the LAN IP address of the server running your Datum gateway. No stratum+tcp:// and no port.': 30,
+  'A host name or IP address: letters, digits, dots and dashes': 31,
+  'Pool Port': 32,
+  'The pool’s stratum port. The Datum Gateway (BLAKE2b) Companion listens on 23336.': 33,
+  Worker: 34,
+  'What the pool credits. For most BLAKE2b pools and a Datum gateway: your payout address, a dot, and a label for this box, with no spaces.': 35,
+  'Letters, digits and . _ : @ + - only, with no spaces': 36,
+  'Pool Password': 37,
+  'Most pools ignore it. Leave empty for x.': 38,
+  'The miner took too long to answer. Open the Web UI to see whether it was added, then run this again if not.': 39,
+  'The conversion did not run': 40,
+  'KD Box Ready': 41,
 } as const
 
 /**
