@@ -5,9 +5,10 @@ import { appCommand, dataDir, dataMounts } from '../utils'
 // What `kdbox_dashboard.py convert --json` prints.
 type Converted = { ok: boolean; message: string; steps: string[] }
 
-// Signing in, the download, the copy and the script's installer: a minute at
-// most on a healthy network. Past this the container is stopped.
-const convertTimeoutMs = 180_000
+// Signing in, the download, the copy and the script's installer take about a
+// minute. Waiting for a miner's page to come up, to start its SSH, can add
+// two more. Past this the container is stopped.
+const convertTimeoutMs = 300_000
 
 export const convertKdBox = sdk.Action.withInput(
   'convert-kdbox',
@@ -15,10 +16,10 @@ export const convertKdBox = sdk.Action.withInput(
   async () => ({
     name: i18n('Convert a KD Box'),
     description: i18n(
-      'Set up a new original Goldshell KD Box to mine BLAKE2b, and add it to the dashboard. This signs in to the miner over SSH, copies the kd-video800.sh script by Mining Degen to it, runs its installer with your pool settings, and starts mining. A box that is already converted is only added to the dashboard.',
+      'Set up a new original Goldshell KD Box to mine BLAKE2b, and add it to the dashboard. This signs in to the miner over SSH (starting SSH through the miner’s own page first when it is switched off, as on firmware 2.2.1), copies the kd-video800.sh script by Mining Degen to it, runs its installer with your pool settings, and starts mining. A box that is already converted keeps its mining setup: run this on it again if it dropped off the dashboard after a power cut.',
     ),
     warning: i18n(
-      'For the original KD Box only, on old firmware with SSH open: not the KD Box Pro or KD Box II. The script replaces the miner’s stock fan and heat control with its own safety stop at 84 C, and is not supported by Goldshell. Give the box clear airflow and a fixed IP address first, and watch its temperature for the first hour. It downloads the script from Mining Degen’s gist, so it needs internet access the first time.',
+      'For the original KD Box only, on firmware 2.2.1 or older: not the KD Box Pro or KD Box II, and do not update the miner’s firmware, because 2.2.3 and later lock SSH for good. The script replaces the miner’s stock fan and heat control with its own safety stop at 84 C, and is not supported by Goldshell. This also writes a small boot file on the miner that keeps its SSH server on. Give the box clear airflow and a fixed IP address first, and watch its temperature for the first hour. It downloads the script from Mining Degen’s gist, so it needs internet access the first time.',
     ),
     allowedStatuses: 'any',
     group: null,
@@ -53,6 +54,15 @@ export const convertKdBox = sdk.Action.withInput(
       name: i18n('Root SSH Password'),
       description: i18n(
         'Leave empty to try the two factory passwords reported for this firmware: 192837465, then !@#$%123. Enter it if the box has its own.',
+      ),
+      required: false,
+      masked: true,
+      default: null,
+    }),
+    webPassword: sdk.Value.text({
+      name: i18n('Miner Page Password'),
+      description: i18n(
+        'Only used when SSH is switched off on the miner: the password that unlocks the miner’s own web page. Leave empty for the factory one, 123456789.',
       ),
       required: false,
       masked: true,
@@ -129,6 +139,7 @@ export const convertKdBox = sdk.Action.withInput(
       host: input.host,
       name: input.name ?? '',
       password: input.password ?? '',
+      web_password: input.webPassword ?? '',
       pool_host: input.poolHost,
       pool_port: input.poolPort,
       worker: input.worker,
