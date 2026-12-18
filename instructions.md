@@ -17,7 +17,7 @@
 
 Two kinds of miner work:
 
-- **A converted KD Box:** an original Goldshell KD Box (1.6 TH/s) already converted with **kd-video800.sh**, with root SSH you can sign in to. The KD Box Pro and KD Box II are not supported.
+- **An original Goldshell KD Box (1.6 TH/s)** with root SSH you can sign in to, either already converted with **kd-video800.sh** or new: the **Convert a KD Box** action converts a new one for you (see below). The KD Box Pro and KD Box II are not supported.
 - **A Goldshell on stock firmware,** mining BLAKE2b in its **blake2b(SC)** mode. Tested with the HS Box on firmware 2.2.6. Nothing is installed on the miner and SSH is not used: the dashboard reads the miner's own web page.
 
 ## Getting set up
@@ -25,10 +25,44 @@ Two kinds of miner work:
 1. **Run Set Password.** Copy the password it shows into your password manager: it is shown only once.
 2. **Start Crossbill Mining Dashboard,** then open the **Web UI** and sign in.
 3. **Add each miner** under **Add a miner**. Choose its kind first.
-   - **KD Box:** a name, its IP address on your network, the SSH user (`root`) and its SSH password.
+   - **KD Box, already converted:** a name, its IP address on your network, the SSH user (`root`) and its SSH password. A KD Box that isn't converted yet is added by the **Convert a KD Box** action instead.
    - **Goldshell stock firmware:** a name and its IP address. Add the password of the miner's own dashboard page only if you want Stop and Resume here.
 
    It appears within ten seconds.
+
+## Setting up a new KD Box
+
+The **Convert a KD Box** action takes an original KD Box from the box to mining BLAKE2b, with nothing typed into a terminal.
+
+1. **Plug in** the KD Box's power and network cable and wait two minutes.
+2. **Find its IP address** in your router's list of devices, and reserve it there (a DHCP reservation) so it never changes.
+3. **Open that address in a browser** to check the miner answers, and read the firmware version on its page. It must be **2.2.1 or older**. Do not update the miner's firmware: 2.2.3 and later lock SSH for good.
+4. **Run Convert a KD Box** on this page and fill in:
+   - **Miner IP Address:** the address from step 2.
+   - **Name:** what to call it on the dashboard.
+   - **Root SSH Password:** leave it empty to try the two factory passwords reported for this firmware, `192837465` and then `!@#$%123`. Enter it if the box has its own.
+   - **Miner Page Password:** only used when SSH is switched off on the miner, as it is on firmware 2.2.1. It is the password that unlocks the miner's own page. Leave it empty for the factory one, `123456789`.
+   - **Pool Address** and **Pool Port:** your BLAKE2b pool. For the Datum Gateway (BLAKE2b) Companion on a Start9, that is the server's LAN IP address and port `23336`.
+   - **Worker:** what the pool credits. For most pools and a Datum gateway, your payout address, a dot, and a label for this box, with no spaces: `bc1q...xyz.KDbox1`. A worker with no payout address in it may not be credited.
+   - **Pool Password:** leave it empty unless your pool asks for one.
+5. **Wait up to a minute**, or up to three if SSH has to be started first. The action lists what it did. The miner is on the dashboard at once, and its hashrate shows after about two minutes, settling near 760 GH/s.
+6. **Watch its temperature** on the dashboard for the first hour.
+
+What the action does on the miner: if SSH is switched off, it signs in to the miner's own page and asks it to start SSH. It then signs in over SSH, checks that the box is an original KD Box with the stock miner tools, copies **kd-video800.sh** to `/mnt/config`, and runs its installer with your pool settings. The script pauses the stock Goldshell controller, starts BLAKE2b mining, and sets itself to start again after a reboot. Last, the action writes one small boot file, `/etc/init.d/S98crossbillssh`, that keeps the miner's SSH server on after every restart, so the dashboard can still read the miner after a power cut.
+
+### A converted box that went unreachable
+
+A box that is already converted keeps its script and pool settings when you run the action on it: the action only checks its SSH access, writes the boot file, and adds the miner if it is missing. Fill in the pool fields as usual; they are not used.
+
+If a converted box shows **unreachable** after a power cut while it is still mining, its SSH was switched off at the restart. A converted box freezes its own page about 90 seconds after it starts, so SSH can only be started in that first window:
+
+1. Run **Convert a KD Box** with the miner's IP address.
+2. Right after you submit, switch the miner's power off and on.
+3. The action waits for the miner to come up, starts SSH, and writes the boot file. After that the miner keeps SSH on by itself.
+
+The script is Mining Degen's, and this package does not contain it. The action downloads it from his gist, at the one revision this version was tested with, and checks it before it goes to a miner, so the server needs internet access the first time.
+
+If the action says the miner's page took the request but SSH did not start, that box's firmware has SSH locked and it can't be converted this way.
 
 ## Using it
 
@@ -56,6 +90,7 @@ The conversion script on each miner stops it at 84 C, on slow fans above 60 C, o
 ### Actions
 
 - **Set Password:** makes a new random password and signs out every open session. Run it if you lose the password, or want to sign everyone out.
+- **Convert a KD Box:** converts a new original KD Box to BLAKE2b over SSH and adds it to the dashboard. See **Setting up a new KD Box** above.
 
 ## Limitations
 
