@@ -16,10 +16,10 @@ export const convertKdBox = sdk.Action.withInput(
   async () => ({
     name: i18n('Convert a KD Box'),
     description: i18n(
-      'Set up a new original Goldshell KD Box to mine BLAKE2b, and add it to the dashboard. This signs in to the miner over SSH (starting SSH through the miner’s own page first when it is switched off, as on firmware 2.2.1), copies the kd-video800.sh script by Mining Degen to it, runs its installer with your pool settings, and starts mining. A box that is already converted keeps its mining setup: run this on it again if it dropped off the dashboard after a power cut.',
+      'Set up a new original Goldshell KD Box to mine BLAKE2b, and add it to the dashboard. This signs in to the miner over SSH (starting SSH through the miner’s own page first when it is switched off, as on firmware 2.2.1), copies the kd-video800.sh script by Mining Degen to it, runs its installer with your pool settings, and starts mining. A box that is already converted is left as it is when the pool details match; enter different pool details to change its pool. Run this on it again too if it dropped off the dashboard after a power cut.',
     ),
     warning: i18n(
-      'For the original KD Box only, on firmware 2.2.1 or older: not the KD Box Pro or KD Box II, and do not update the miner’s firmware, because 2.2.3 and later lock SSH for good. The script replaces the miner’s stock fan and heat control with its own safety stop at 84 C, and is not supported by Goldshell. This also writes a small boot file on the miner that keeps its SSH server on. Give the box clear airflow and a fixed IP address first, and watch its temperature for the first hour. It downloads the script from Mining Degen’s gist, so it needs internet access the first time.',
+      'For the original KD Box only, on firmware 2.2.1 or older: not the KD Box Pro or KD Box II, and do not update the miner’s firmware, because 2.2.3 and later lock SSH. A box already on those can be put back on 2.2.1 first: see Instructions. The script replaces the miner’s stock fan and heat control with its own safety stop at 84 C, and is not supported by Goldshell. This also writes a small boot file on the miner that keeps its SSH server on. Give the box clear airflow and a fixed IP address first, and watch its temperature for the first hour. It downloads the script from Mining Degen’s gist, so it needs internet access the first time.',
     ),
     allowedStatuses: 'any',
     group: null,
