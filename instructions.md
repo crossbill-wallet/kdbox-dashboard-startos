@@ -36,7 +36,7 @@ The **Convert a KD Box** action takes an original KD Box from the box to mining 
 
 1. **Plug in** the KD Box's power and network cable and wait two minutes.
 2. **Find its IP address** in your router's list of devices, and reserve it there (a DHCP reservation) so it never changes.
-3. **Open that address in a browser** to check the miner answers, and read the firmware version on its page. It must be **2.2.1 or older**. Do not update the miner's firmware: 2.2.3 and later lock SSH for good.
+3. **Open that address in a browser** to check the miner answers, and read the firmware version on its page. It must be **2.2.1 or older**. Do not update the miner's firmware: 2.2.3 and later lock SSH. If the box is already on 2.2.3 or 2.2.4, put it back on 2.2.1 first (see **A KD Box on firmware 2.2.3 or 2.2.4** below).
 4. **Run Convert a KD Box** on this page and fill in:
    - **Miner IP Address:** the address from step 2.
    - **Name:** what to call it on the dashboard.
@@ -52,7 +52,7 @@ What the action does on the miner: if SSH is switched off, it signs in to the mi
 
 ### A converted box that went unreachable
 
-A box that is already converted keeps its script and pool settings when you run the action on it: the action only checks its SSH access, writes the boot file, and adds the miner if it is missing. Fill in the pool fields as usual; they are not used.
+A box that is already converted keeps its script when you run the action on it. With the same pool details as it has saved, the action only checks its SSH access, writes the boot file, and adds the miner if it is missing.
 
 If a converted box shows **unreachable** after a power cut while it is still mining, its SSH was switched off at the restart. A converted box freezes its own page about 90 seconds after it starts, so SSH can only be started in that first window:
 
@@ -62,7 +62,24 @@ If a converted box shows **unreachable** after a power cut while it is still min
 
 The script is Mining Degen's, and this package does not contain it. The action downloads it from his gist, at the one revision this version was tested with, and checks it before it goes to a miner, so the server needs internet access the first time.
 
-If the action says the miner's page took the request but SSH did not start, that box's firmware has SSH locked and it can't be converted this way.
+### A KD Box on firmware 2.2.3 or 2.2.4
+
+These versions keep SSH locked, so the action can't sign in. The miner's own updater takes the older firmware, which puts it back in a state the action can use. This was tested going from 2.2.4 to 2.2.1.
+
+1. Download `firmware-Goldshell-KDBox-2.2.1.cpb` from Goldshell's firmware repository: <https://github.com/goldshellminer/firmware/blob/master/KDA-Miner/Goldshell-KDBox/firmware-Goldshell-KDBox-2.2.1.cpb>. Use **Download raw file** on that page.
+2. Check the file. Its SHA-256 should be `5984af95c4434f2b20987548560263eb0b361674309e541f881551dcca55e87d` (on a Mac: `shasum -a 256` and the file name, in Terminal).
+3. Open the miner's own page, press **Unlock** and enter its password (`123456789` from the factory).
+4. Go to **System**, then **Update**. Choose the file and press **Update**.
+5. Do not cut the miner's power while it updates. Wait about five minutes, reload the page, and check it shows firmware **2.2.1**.
+6. Run **Convert a KD Box**.
+
+Writing firmware always carries some risk, mostly from losing power partway through.
+
+### Changing the pool, or fixing a wrong one
+
+Run **Convert a KD Box** on the miner again with the pool details you want. When they differ from what the miner has saved, the action stops mining, saves the new pool, clears a failed-start stop, and starts mining again. When they are the same, nothing is changed.
+
+Each time it starts mining, the action asks the miner whether the pool accepted its connection. If not, it says so: check the address and port and run it again. For a Datum gateway, use its stratum port (23336 for the Datum Gateway (BLAKE2b) Companion), not the port of its web page.
 
 ## Using it
 
