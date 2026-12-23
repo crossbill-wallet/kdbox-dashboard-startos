@@ -75,6 +75,10 @@ These versions keep SSH locked, so the action can't sign in. The miner's own upd
 
 Writing firmware always carries some risk, mostly from losing power partway through.
 
+### The script's log
+
+The conversion script keeps a log on the miner and never trims it. Left alone it fills the miner's small storage in about a week, and a full miner can't save a pool change or record a safety stop. The dashboard trims that log on every converted miner by itself, so there is nothing to do, as long as the miner is on the dashboard and reachable.
+
 ### Changing the pool, or fixing a wrong one
 
 Run **Convert a KD Box** on the miner again with the pool details you want. When they differ from what the miner has saved, the action stops mining, saves the new pool, clears a failed-start stop, and starts mining again. When they are the same, nothing is changed.
